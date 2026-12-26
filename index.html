@@ -271,7 +271,7 @@ function ajouter(fichiers) {
     if (!TYPES.test(f.name)) { non("Format non accepté : envoyez-le dans un .zip"); continue; }
     envois++;
     fileFichiers = fileFichiers.then(async () => {
-      st.textContent = "Envoi…";
+      st.textContent = f.size > 4e6 ? "Envoi, jusqu’à 2 minutes…" : "Envoi…";
       try {
         await file;                       // le dossier du client doit exister
         if (enAttente) await enregistrer(false);
@@ -333,7 +333,7 @@ function relire() {
     const trou = SECTIONS.findIndex(s => posees(s).some(q => manque(q)));
     if (trou >= 0) { aller(trou); verifier(SECTIONS[trou]); return; }
     err.hidden = true; bouton.disabled = true; bouton.textContent = envois ? "Fin de l’envoi des fichiers…" : "Envoi…";
-    await fileFichiers; bouton.textContent = "Envoi…";
+    await fileFichiers; bouton.textContent = "Envoi, jusqu’à 30 secondes…";
     try { await enregistrer(true); S.envoye = true; garder(); aller(N); }
     catch { bouton.disabled = false; bouton.textContent = "Envoyer mes réponses"; err.hidden = false;
       err.replaceChildren("L’envoi n’a pas abouti. Vérifiez votre connexion et réessayez. Si cela continue, ",
