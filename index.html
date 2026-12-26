@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Votre onboarding | Fusaro Agency</title>
+<meta name="description" content="Le questionnaire de démarrage de votre accompagnement avec Fusaro Agency.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Jost:wght@400;500;600&display=swap">
+<style>
+:root{--pierre:#ECE5D8;--clair:#F7F3EB;--vert:#213D32;--noir:#141615;--trait:rgba(33,61,50,.24);--doux:#4B5A52;--alerte:#8A2B16}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--pierre);color:var(--noir);font:18px/1.55 Jost,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:400;color:var(--vert);line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.01em}
+a{color:var(--vert);text-underline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--vert);outline-offset:3px}
+.page{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:100vh}
+aside{background:var(--vert);color:var(--pierre);padding:36px 28px;position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column}
+.marque{display:flex;align-items:center;gap:12px;font-size:17px;font-weight:500;margin-bottom:36px}
+.marque img{width:44px;height:44px}
+nav button{display:flex;gap:12px;width:100%;background:none;border:0;padding:8px 0;text-align:left;font-size:16px;line-height:1.3;color:var(--pierre)}
+nav button:disabled{opacity:.62;cursor:default}
+nav button[aria-current]{font-weight:600;text-decoration:underline;text-underline-offset:5px}
+nav i{font-style:normal;width:20px;flex:none;font-variant-numeric:tabular-nums}
+aside:focus-within :focus-visible{outline-color:var(--pierre)}
+.etat{margin-top:auto;padding-top:24px;font-size:15px;line-height:1.4}
+main{padding:64px clamp(20px,6vw,88px) 96px;max-width:960px;width:100%}
+.barre{display:none}
+h1{font-size:clamp(40px,5.4vw,66px);margin-bottom:22px}
+h2{font-size:clamp(34px,4.2vw,50px);margin-bottom:12px;outline:none}
+.intro{font-size:20px;color:var(--doux);max-width:58ch;margin:0 0 40px}
+.accueil p{max-width:60ch;margin:0 0 18px}
+.accueil ul{max-width:60ch;padding-left:20px;margin:0 0 30px}
+.accueil li{margin-bottom:8px}
+.champs{display:grid;grid-template-columns:1fr 1fr;gap:32px 24px}
+.champ{grid-column:1/-1;min-width:0;border:0;padding:0;margin:0}
+.champ.demi{grid-column:span 1;display:flex;flex-direction:column}
+.champ.demi>input,.champ.demi>textarea{margin-top:auto}
+.bloc{grid-column:1/-1;font:400 30px/1.15 "Bodoni Moda",Didot,serif;color:var(--vert);margin:20px 0 -6px;padding-top:30px;border-top:1px solid var(--trait)}
+label.q,legend.q{display:block;font-weight:500;font-size:19px;line-height:1.35;padding:0;margin-bottom:8px;text-wrap:pretty}
+.opt{font-weight:400;font-size:15px;color:var(--doux);white-space:nowrap}
+.aide{font-size:16px;line-height:1.45;color:var(--doux);margin:-2px 0 10px;max-width:64ch}
+input:not([type=radio]):not([type=checkbox]):not([type=file]),textarea{width:100%;font:inherit;color:var(--noir);background:var(--clair);border:1px solid rgba(33,61,50,.5);border-radius:3px;padding:12px 14px}
+textarea{min-height:124px;resize:vertical;field-sizing:content;max-height:520px}
+textarea.petit{min-height:78px}
+input:focus,textarea:focus{outline:2px solid var(--vert);outline-offset:0}
+::placeholder{color:#6A736D;opacity:1}
+.choix{display:flex;flex-wrap:wrap;gap:10px}
+.choix label{display:flex;align-items:center;gap:10px;background:var(--clair);border:1px solid rgba(33,61,50,.5);border-radius:3px;padding:10px 15px;cursor:pointer;line-height:1.3}
+.choix input{accent-color:var(--vert);width:18px;height:18px;margin:0;flex:none}
+.choix label:has(:checked){background:var(--vert);color:var(--pierre);border-color:var(--vert)}
+.choix label:has(:checked) input{accent-color:var(--pierre)}
+.choix label:has(:focus-visible){outline:2px solid var(--vert);outline-offset:3px}
+.choix input:focus-visible{outline:none}
+.erreur{color:var(--alerte);font-weight:500;font-size:16px;margin:8px 0 0}
+.faux input:not([type=radio]):not([type=checkbox]),.faux textarea,.faux .choix label{border-color:var(--alerte)}
+.info{background:var(--clair);border-radius:3px;padding:20px 24px}
+.info ol{margin:12px 0;padding-left:22px}.info li{margin-bottom:8px}.info p{margin:0}
+.copier{background:var(--vert);color:var(--pierre);border:0;border-radius:3px;padding:4px 12px;font-variant-numeric:tabular-nums}
+.copier span{text-decoration:underline;margin-left:6px}
+.depot{display:block;border:1.5px dashed var(--vert);border-radius:3px;background:var(--clair);padding:34px 20px;text-align:center;cursor:pointer}
+.depot.sur{background:#fff}
+.depot strong{text-decoration:underline;text-underline-offset:4px;font-weight:500}
+.depot:has(:focus-visible){outline:2px solid var(--vert);outline-offset:3px}
+.depot input{position:absolute;opacity:0;width:1px;height:1px}
+.liste{list-style:none;padding:0;margin:14px 0 0}
+.liste li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--trait);font-size:16px}
+.liste span:first-child{overflow-wrap:anywhere}
+.liste span:last-child{flex:none;max-width:55%;text-align:right}
+.liste .non{color:var(--alerte)}
+.pied{display:flex;gap:14px;align-items:center;margin-top:48px;flex-wrap:wrap}
+.bouton{background:var(--vert);color:var(--pierre);border:1px solid var(--vert);border-radius:3px;padding:14px 28px;font-weight:500;font-size:18px}
+.bouton:hover{background:var(--noir);border-color:var(--noir)}
+.bouton:disabled{opacity:.6;cursor:wait}
+.second{background:none;color:var(--vert)}
+.second:hover{background:var(--clair);color:var(--vert);border-color:var(--vert)}
+.relire{border-top:1px solid var(--trait);padding:22px 0}
+.relire header{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.relire h3{font:400 26px/1.2 "Bodoni Moda",Didot,serif;color:var(--vert);margin:0}
+.lien{background:none;border:0;padding:4px 0;color:var(--vert);text-decoration:underline;text-underline-offset:3px}
+.relire dl{margin:12px 0 0}.relire dt{color:var(--doux);font-size:16px;margin-top:12px}.relire dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.relire p{margin:12px 0 0;color:var(--doux)}
+.accueil .mention{font-size:15px;color:var(--doux);max-width:64ch;margin:32px 0 0}
+.demo{background:var(--noir);color:var(--pierre);padding:10px 20px;text-align:center;font-size:16px}
+@media(max-width:860px){
+ .page{display:block}
+ aside{display:none}
+ .barre{display:block;position:sticky;top:0;z-index:5;background:var(--vert);color:var(--pierre);padding:12px 20px 14px;font-size:15px}
+ .barre div{display:flex;justify-content:space-between;gap:12px}
+ .barre progress{display:block;width:100%;height:3px;margin-top:9px;appearance:none;border:0;background:rgba(236,229,216,.3)}
+ .barre progress::-webkit-progress-bar{background:rgba(236,229,216,.3)}
+ .barre progress::-webkit-progress-value{background:var(--pierre)}
+ .barre progress::-moz-progress-bar{background:var(--pierre)}
+ main{padding:36px 20px 72px}
+ .champ.demi{grid-column:1/-1}
+ .champ{scroll-margin-top:76px}
+ .choix label{width:100%}
+ .pied .bouton{flex:1}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo" id="demo" hidden>Démonstration : rien n’est enregistré en ligne.</div>
+<div class="page">
+  <aside>
+    <div class="marque"><img src="monogramme-pierre.svg" alt="">Fusaro Agency</div>
+    <nav id="nav" aria-label="Étapes"></nav>
+    <div class="etat" id="etat" role="status"></div>
+  </aside>
+  <div>
+    <div class="barre"><div><span id="barre-titre">Fusaro Agency</span><span id="barre-etat"></span></div><progress id="barre-prog" value="0" max="1" aria-label="Avancement"></progress></div>
+    <main id="main"></main>
+  </div>
+</div>
+<script src="questions.js"></script>
+<script>
+"use strict";
+// Adresse du script Google (déploiement « Application Web »). Vide = démonstration.
+const API = "https://script.google.com/macros/s/AKfycby52v7WOn6Rnd7Py1h9gajSGIlXnVlfakgqj66LYpnV5E8VJ3VquoI54__vesdsJoiykQ/exec";
+
+const CLE = "fusaro-onboarding-v1";
+const MAX = 20 * 1024 * 1024;
+const TYPES = /\.(png|jpe?g|webp|gif|heic|heif|svg|tiff?|pdf|ai|eps|psd|mp4|mov|m4v|webm|mp3|m4a|wav|docx?|xlsx?|pptx?|csv|txt|zip|otf|ttf|woff2?)$/i;
+const $ = id => document.getElementById(id);
+const main = $("main");
+// Espaces insécables avant ? ! : ; » pour éviter un signe seul en début de ligne.
+const typo = t => t && t.replace(/ ([?!:;»])/g, "\u00a0$1").replace(/« /g, "«\u00a0");
+for (const s of SECTIONS) { s.intro = typo(s.intro); for (const q of s.questions) for (const k of ["q", "aide", "ex"]) if (q[k]) q[k] = typo(q[k]); }
+const N = SECTIONS.length;            // étapes 0 à N-1, puis N = relecture
+
+function el(tag, attrs = {}, ...enfants) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (v === true) e.setAttribute(k, "");
+    else if (v !== false && v != null) e.setAttribute(k, v);
+  }
+  e.append(...enfants.filter(x => x != null && x !== false));
+  return e;
+}
+const uuid = () => crypto.randomUUID ? crypto.randomUUID()
+  : "10000000-1000-4000-8000-100000000000".replace(/[018]/g, c => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16));
+
+let memoireOk = true;
+const neuf = () => ({ id: uuid(), rev: 0, etape: -1, vue: 0, rep: {}, fichiers: [], envoye: false });
+let S = neuf();
+try { const s = JSON.parse(localStorage.getItem(CLE)); if (s && s.id) S = Object.assign(S, s); } catch {}
+const garder = () => { try { localStorage.setItem(CLE, JSON.stringify(S)); memoireOk = true; } catch { memoireOk = false; } };
+
+const visible = q => !q.si || q.si.vaut.includes(S.rep[q.si.id]);
+const valeur = q => { const v = S.rep[q.id]; return Array.isArray(v) ? v.join(", ") : (v || "").trim(); };
+const posees = s => s.questions.filter(q => q.type !== "info" && q.type !== "fichiers" && visible(q));
+
+/* ---------- Enregistrement ---------- */
+let file = Promise.resolve(), enAttente = false;
+function etat(t) { $("etat").textContent = t; $("barre-etat").textContent = t; }
+
+async function appeler(corps) {
+  if (!API) { await new Promise(r => setTimeout(r, 300)); return { ok: true }; }
+  // text/plain : évite la requête préalable que Google Apps Script ne sait pas traiter.
+  const r = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(corps) });
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.erreur || "refusé");
+  return j;
+}
+function enregistrer(final) {
+  S.rev = Math.max(Date.now(), S.rev + 1); garder();
+  const reponses = SECTIONS.flatMap(s => posees(s).map(q => ({ section: s.titre, id: q.id, question: q.q, reponse: valeur(q) })));
+  const corps = { action: "enregistrer", id: S.id, rev: S.rev, etape: Math.min(S.vue + 1, N), total: N, final: !!final, reponses };
+  etat("Enregistrement…");
+  const p = file.then(() => appeler(corps));
+  file = p.then(() => { enAttente = false; etat("Réponses enregistrées"); },
+    e => { console.error(e); enAttente = true; etat(memoireOk ? "Pas de connexion : réponses gardées sur cet appareil" : "Réponses non enregistrées : vérifiez votre connexion"); });
+  return p;
+}
+addEventListener("online", () => { if (enAttente) enregistrer(false).catch(() => {}); });
+addEventListener("beforeunload", e => { if (envois || !memoireOk) e.preventDefault(); });
+
+/* ---------- Champs ---------- */
+function champ(q) {
+  if (q.type === "info") { const d = el("div", { class: "champ info" }); d.innerHTML = q.html; return d; }
+  if (q.type === "fichiers") return depot(q);
+  const groupe = q.type === "choix" || q.type === "multi", id = "q-" + q.id;
+  const boite = el(groupe ? "fieldset" : "div", { class: "champ" + (q.demi ? " demi" : ""), "data-q": q.id });
+  const titre = [q.q, q.requis ? null : el("span", { class: "opt" }, " (facultatif)")];
+  boite.append(groupe ? el("legend", { class: "q" }, ...titre) : el("label", { class: "q", for: id }, ...titre));
+  const aide = q.aide || (q.type === "multi" ? "Plusieurs réponses possibles." : "");
+  if (aide) boite.append(el("p", { class: "aide", id: id + "-aide" }, aide));
+  if (groupe) {
+    const multi = q.type === "multi";
+    boite.append(el("div", { class: "choix" }, ...q.choix.map(c => {
+      const i = el("input", { type: multi ? "checkbox" : "radio", name: id, value: c, onchange: () => {
+        const v = [...boite.querySelectorAll("input:checked")].map(x => x.value);
+        S.rep[q.id] = multi ? v : v[0];
+        garder(); effacer(boite); dependances();
+      } });
+      i.checked = multi ? (S.rep[q.id] || []).includes(c) : S.rep[q.id] === c;
+      return el("label", {}, i, c);
+    })));
+  } else {
+    const long = q.type === "long";
+    const c = el(long ? "textarea" : "input", { id, class: q.petit ? "petit" : null, placeholder: q.ex,
+      type: long ? null : (q.type || "text"), autocomplete: q.auto || "off", maxlength: 8000,
+      "aria-required": q.requis ? "true" : null, "aria-describedby": aide ? id + "-aide" : null,
+      oninput: e => { S.rep[q.id] = e.target.value; garder(); effacer(boite); } });
+    c.value = S.rep[q.id] || "";
+    boite.append(c);
+  }
+  return boite;
+}
+function dependances() {
+  if (!SECTIONS[S.etape]) return;
+  for (const q of SECTIONS[S.etape].questions) {
+    if (!q.si) continue;
+    const b = main.querySelector(`[data-q="${q.id}"]`);
+    if (b) b.hidden = !visible(q);
+  }
+}
+function effacer(b) { b.classList.remove("faux"); b.querySelector(".erreur")?.remove(); b.querySelectorAll("[aria-invalid]").forEach(x => x.removeAttribute("aria-invalid")); }
+function manque(q) {
+  const v = valeur(q);
+  if (q.requis && !v) return q.type === "choix" || q.type === "multi" ? "Choisissez une réponse." : q.auto ? "À compléter." : "Une réponse est nécessaire ici. Si vous ne savez pas, écrivez-le.";
+  if (q.type === "email" && v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return "Cette adresse e-mail semble incomplète.";
+  return "";
+}
+function verifier(s) {
+  let premier;
+  for (const q of posees(s)) {
+    const b = main.querySelector(`[data-q="${q.id}"]`), m = manque(q);
+    effacer(b);
+    if (!m) continue;
+    b.classList.add("faux");
+    b.append(el("p", { class: "erreur", role: "alert" }, m));
+    const c = b.querySelector("input,textarea"); c.setAttribute("aria-invalid", "true");
+    premier ||= c;
+  }
+  if (premier) { premier.closest(".champ").scrollIntoView({ block: "center" }); premier.focus({ preventScroll: true }); }
+  return !premier;
+}
+
+/* ---------- Fichiers ---------- */
+let envois = 0, liste;
+function depot(q) {
+  const input = el("input", { type: "file", multiple: true, onchange: e => { ajouter([...e.target.files]); e.target.value = ""; } });
+  const zone = el("label", { class: "depot",
+    ondragover: e => { e.preventDefault(); zone.classList.add("sur"); },
+    ondragleave: () => zone.classList.remove("sur"),
+    ondrop: e => { e.preventDefault(); zone.classList.remove("sur"); ajouter([...e.dataTransfer.files]); } },
+    input, el("strong", {}, "Choisir des fichiers"), " ou les glisser ici");
+  liste = el("ul", { class: "liste", "aria-live": "polite" });
+  S.fichiers.forEach(n => liste.append(el("li", {}, el("span", {}, n), el("span", {}, "Reçu"))));
+  return el("div", { class: "champ" }, el("p", { class: "q", style: "font-weight:500;font-size:19px;margin:0 0 8px" }, q.q),
+    el("p", { class: "aide" }, q.aide), zone, liste);
+}
+const base64 = f => new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1] || ""); r.onerror = () => ko(r.error); r.readAsDataURL(f); });
+let fileFichiers = Promise.resolve();
+function ajouter(fichiers) {
+  for (const f of fichiers) {
+    const st = el("span", {}, "En attente…");
+    liste.append(el("li", {}, el("span", {}, f.name), st));
+    const non = t => { st.className = "non"; st.textContent = t; };
+    if (f.size > MAX) { non("Plus de 20 Mo : utilisez un lien"); continue; }
+    if (!f.size) { non("Fichier vide"); continue; }
+    if (!TYPES.test(f.name)) { non("Format non accepté : envoyez-le dans un .zip"); continue; }
+    envois++;
+    fileFichiers = fileFichiers.then(async () => {
+      st.textContent = "Envoi…";
+      try {
+        await file;                       // le dossier du client doit exister
+        if (enAttente) await enregistrer(false);
+        await appeler({ action: "fichier", id: S.id, nom: f.name, type: f.type, data: await base64(f) });
+        S.fichiers.push(f.name); garder(); st.textContent = "Reçu";
+      } catch (e) { console.error(e); non("Échec : ajoutez-le de nouveau"); }
+      envois--;
+    });
+  }
+}
+
+/* ---------- Écrans ---------- */
+function aller(n) {
+  S.etape = n; S.vue = Math.max(S.vue, n); garder(); dessiner(); scrollTo({ top: 0, behavior: "instant" });
+  main.querySelector("h1,h2")?.focus({ preventScroll: true });
+}
+function menu() {
+  $("nav").replaceChildren(...[...SECTIONS.map(s => s.titre), "Relire et envoyer"].map((t, i) =>
+    el("button", { type: "button", disabled: S.etape < 0 || i > S.vue, "aria-current": i === S.etape ? "step" : null,
+      onclick: () => { if (i !== S.etape) { if (valeur({ id: "entreprise" }) && valeur({ id: "email" })) enregistrer(false).catch(() => {}); aller(i); } } },
+      el("i", {}, String(i + 1)), t)));
+  $("barre-titre").textContent = S.etape < 0 ? "Fusaro Agency" : S.etape === N ? "Relire et envoyer" : `Étape ${S.etape + 1} sur ${N}`;
+  $("barre-prog").max = N; $("barre-prog").value = Math.max(0, S.etape);
+}
+function dessiner() {
+  menu();
+  if (S.etape < 0) return accueil();
+  if (S.etape >= N) return S.envoye ? merci() : relire();
+  const s = SECTIONS[S.etape];
+  const champs = el("div", { class: "champs" });
+  for (const q of s.questions) {
+    if (q.bloc && visible(q)) champs.append(el("h3", { class: "bloc" }, q.bloc));
+    const c = champ(q); if (q.si) c.hidden = !visible(q);
+    champs.append(c);
+  }
+  main.replaceChildren(el("form", { novalidate: true, onsubmit: e => { e.preventDefault(); if (verifier(s)) { S.vue = Math.max(S.vue, S.etape + 1); enregistrer(false).catch(() => {}); aller(S.etape + 1); } } },
+    el("h2", { tabindex: "-1" }, s.titre), el("p", { class: "intro" }, s.intro), champs,
+    el("div", { class: "pied" },
+      S.etape > 0 && el("button", { type: "button", class: "bouton second", onclick: () => { enregistrer(false).catch(() => {}); aller(S.etape - 1); } }, "Retour"),
+      el("button", { class: "bouton" }, S.etape === N - 1 ? "Relire mes réponses" : "Continuer"))));
+}
+function accueil() {
+  const repris = S.vue > 0 || Object.keys(S.rep).length > 0;
+  main.replaceChildren(el("div", { class: "accueil" },
+    el("h1", { tabindex: "-1" }, repris ? "Reprenons où vous en étiez" : "Bienvenue chez Fusaro Agency"),
+    el("p", { class: "intro" }, "Ce questionnaire remplace notre appel de démarrage. Plus vos réponses sont précises, plus vos publicités seront justes, et moins nous aurons à revenir vers vous."),
+    el("ul", {},
+      el("li", {}, "Prévoyez environ une heure, en une ou plusieurs fois."),
+      el("li", {}, "Vos réponses sont enregistrées à chaque étape. Pour continuer plus tard, rouvrez ce lien sur le même appareil et le même navigateur."),
+      el("li", {}, "Écrivez comme vous parlez. Vous pouvez dicter avec le micro de votre clavier."),
+      el("li", {}, "Si une réponse vous manque, écrivez « je ne sais pas ». N’inventez aucun chiffre."),
+      el("li", {}, "Préparez votre logo, vos photos et les liens de vos pages.")),
+    el("div", { class: "pied" }, el("button", { type: "button", class: "bouton", onclick: () => aller(repris ? Math.min(S.vue, N) : 0) }, repris ? "Reprendre" : "Commencer")),
+    el("p", { class: "mention" }, "Vos réponses et vos fichiers sont conservés sur l’espace Google Drive de Fusaro Agency et servent uniquement à votre accompagnement. Pour les consulter, les corriger ou les supprimer : ", el("a", { href: "mailto:aurelien@fusaro-agency.com" }, "aurelien@fusaro-agency.com"), ".")));
+}
+function relire() {
+  const err = el("p", { class: "erreur", role: "alert", hidden: true });
+  const bouton = el("button", { type: "button", class: "bouton", onclick: async () => {
+    const trou = SECTIONS.findIndex(s => posees(s).some(q => manque(q)));
+    if (trou >= 0) { aller(trou); verifier(SECTIONS[trou]); return; }
+    err.hidden = true; bouton.disabled = true; bouton.textContent = envois ? "Fin de l’envoi des fichiers…" : "Envoi…";
+    await fileFichiers; bouton.textContent = "Envoi…";
+    try { await enregistrer(true); S.envoye = true; garder(); aller(N); }
+    catch { bouton.disabled = false; bouton.textContent = "Envoyer mes réponses"; err.hidden = false;
+      err.replaceChildren("L’envoi n’a pas abouti. Vérifiez votre connexion et réessayez. Si cela continue, ",
+        el("button", { type: "button", class: "lien", onclick: telecharger }, "téléchargez vos réponses"), " et envoyez-les à aurelien@fusaro-agency.com."); }
+  } }, "Envoyer mes réponses");
+  main.replaceChildren(el("h2", { tabindex: "-1" }, "Relire et envoyer"),
+    el("p", { class: "intro" }, "Un dernier coup d’œil avant l’envoi."),
+    ...SECTIONS.map((s, i) => {
+      const qs = posees(s), pleines = qs.filter(q => valeur(q)), vides = qs.length - pleines.length;
+      return el("section", { class: "relire" },
+        el("header", {}, el("h3", {}, s.titre), el("button", { type: "button", class: "lien", "aria-label": "Modifier : " + s.titre, onclick: () => aller(i) }, "Modifier")),
+        el("dl", {}, ...pleines.flatMap(q => [el("dt", {}, q.q), el("dd", {}, valeur(q))])),
+        i === N - 1 && el("p", {}, S.fichiers.length ? `Fichiers reçus : ${S.fichiers.join(", ")}` : "Aucun fichier déposé."),
+        vides > 0 && el("p", {}, vides === 1 ? "1 question facultative sans réponse." : `${vides} questions facultatives sans réponse.`));
+    }), err, el("div", { class: "pied" }, bouton));
+}
+function merci() {
+  main.replaceChildren(el("h1", { tabindex: "-1" }, `Merci ${valeur({ id: "prenom" })}, c’est bien reçu`),
+    el("p", { class: "intro" }, "Nous lisons vos réponses et nous revenons vers vous pour la suite."),
+    el("p", {}, "Un oubli, un fichier à ajouter ? Rouvrez ce lien sur cet appareil : vous pourrez compléter et renvoyer."),
+    el("div", { class: "pied" },
+      el("button", { type: "button", class: "bouton second", onclick: () => { S.envoye = false; aller(N); } }, "Compléter mes réponses"),
+      el("button", { type: "button", class: "bouton second", onclick: telecharger }, "Télécharger une copie")));
+}
+function telecharger() {
+  const t = SECTIONS.map(s => s.titre.toUpperCase() + "\n\n" + posees(s).map(q => q.q + "\n" + (valeur(q) || "(sans réponse)")).join("\n\n")).join("\n\n\n");
+  const a = el("a", { href: URL.createObjectURL(new Blob([t], { type: "text/plain;charset=utf-8" })), download: "mes-reponses-onboarding.txt" });
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+main.addEventListener("click", async e => {
+  const b = e.target.closest(".copier"); if (!b) return;
+  try { await navigator.clipboard.writeText(b.dataset.copie); b.querySelector("span").textContent = "Copié"; } catch { b.querySelector("span").textContent = "Sélectionnez le numéro"; }
+});
+$("demo").hidden = !!API;
+// À la réouverture, on repasse par l'accueil ; après un simple rechargement en cours de route aussi.
+S.etape = S.envoye ? N : -1;
+dessiner();
+</script>
+</body>
+</html>
