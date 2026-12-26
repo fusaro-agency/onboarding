@@ -317,9 +317,9 @@ function accueil() {
   const repris = S.vue > 0 || Object.keys(S.rep).length > 0;
   main.replaceChildren(el("div", { class: "accueil" },
     el("h1", { tabindex: "-1" }, repris ? "Reprenons où vous en étiez" : "Bienvenue chez Fusaro Agency"),
-    el("p", { class: "intro" }, "Ce questionnaire remplace notre appel de démarrage. Plus vos réponses sont précises, plus vos publicités seront justes, et moins nous aurons à revenir vers vous."),
+    el("p", { class: "intro" }, "Ce questionnaire remplace notre appel de démarrage. Plus vos réponses sont concrètes, plus vos publicités seront justes."),
     el("ul", {},
-      el("li", {}, "Prévoyez environ une heure, en une ou plusieurs fois."),
+      el("li", {}, "Prévoyez environ 15 minutes. Une ou deux phrases par réponse suffisent."),
       el("li", {}, "Vos réponses sont enregistrées à chaque étape. Pour continuer plus tard, rouvrez ce lien sur le même appareil et le même navigateur."),
       el("li", {}, "Écrivez comme vous parlez. Vous pouvez dicter avec le micro de votre clavier."),
       el("li", {}, "Si une réponse vous manque, écrivez « je ne sais pas ». N’inventez aucun chiffre."),
